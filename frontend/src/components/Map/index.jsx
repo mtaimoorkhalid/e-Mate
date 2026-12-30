@@ -3,7 +3,7 @@ import React from 'react'
 
 const Map = ({ selectedLocation }) => {
     const { isLoaded, loadError } = useLoadScript({
-        googleMapsApiKey: "REMOVED"
+        googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY
     })
 
     const mapRef = React.useRef();
