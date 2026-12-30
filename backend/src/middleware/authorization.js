@@ -1,10 +1,7 @@
 import Jwt from "jsonwebtoken";
 import "dotenv/config";
 const AuthenticationMiddleware = (req, res, next) => {
-  const header = req.headers;
-  let token = header.authorization.split(" ");
-  token = token[1];
-  console.log(token);
+  const token = req.headers.authorization?.split(" ")[1];
   if (!token) {
     return res
       .status(401)
@@ -14,8 +11,6 @@ const AuthenticationMiddleware = (req, res, next) => {
     const userData = Jwt.verify(token, process.env.JWT_SIGNATURE);
     req.user = userData;
   } catch (error) {
-    console.log(error, "error");
-
     return res
       .status(401)
       .json({ message: "Invalid token - please login again" });

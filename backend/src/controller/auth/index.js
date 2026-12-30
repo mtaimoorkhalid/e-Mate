@@ -5,15 +5,14 @@ import bcrypt from "bcrypt";
 import nodemailer from "nodemailer";
 import MentorModel from "../../model/mentor/index.js";
 import SeekerModel from "../../model/seeker/index.js";
-import path from "path";
-import { dirname, resolve } from "path";
+import path, { dirname } from "path";
 import { fileURLToPath } from "url";
 import sequelize from "../../db/config.js";
 
 import getCoordsForAddress from "../../utils/location.js";
 
 const AuthController = {
-  register: async (req, res) => {
+  register: async (req, res, next) => {
     try {
       const { name, email, password, role, phone, address, about } = req.body;
       const profilePicture = req.file ? req.file.path : null;
@@ -27,9 +26,6 @@ const AuthController = {
       if (user) {
         return res.json({ message: "This email already exist!" });
       }
-      // if (password !== confirm_password) {
-      //   return res.json({ message: "Password did not match!" });
-      // }
       const hpassword = await bcrypt.hash(password, 10);
       await UserModel.create({
         name,
@@ -56,11 +52,9 @@ const AuthController = {
       const createdUser = await UserModel.findOne({ where: { email } });
       if (createdUser.role === "mentor") {
         await MentorModel.create({ UserId: createdUser.id });
-        console.log(name, email, hpassword, role, phone, address);
         return res.json({ message: "User Created", fullUrl });
       }
       await SeekerModel.create({ UserId: createdUser.id });
-      console.log(name, email, hpassword, role, phone, address);
       return res.json({ message: "User Created", fullUrl });
     } catch (error) {
       return res.status(400).json({ message: "Server Error", error });
@@ -80,14 +74,14 @@ const AuthController = {
       const id = user.id;
       const role = user.role;
       const token = Jwt.sign(
-        { email, password, id, role },
+        { email, id, role },
         process.env.JWT_SIGNATURE
       );
       if (token.error) {
-        return res.json({ error: response.error });
+        return res.json({ error: token.error });
       }
 
-      return res.json({ message: "Login Sucessfull!!!", token });
+      return res.json({ message: "Login Successful", token });
     } catch (error) {
       return res.status(400).json({ message: "Server Error", error });
     }
@@ -100,19 +94,17 @@ const AuthController = {
         return res.status(401).json({ message: "Invalid Email!" });
       }
       const id = user.id;
-      const token = Jwt.sign({ email }, process.env.JWT_SIGNATURE);
+      const token = Jwt.sign({ email }, process.env.JWT_SIGNATURE, {
+        expiresIn: "10m",
+      });
       var transporter = nodemailer.createTransport({
         host: "sandbox.smtp.mailtrap.io",
         port: 2525,
         auth: {
-          user: "REMOVED",
-          pass: "REMOVED",
+          user: process.env.MAIL_USER,
+          pass: process.env.MAIL_PASSWORD,
         },
       });
-      // const transporter = nodemailer.createTransport({
-      //   service: "gmail",
-      //   auth: { user: "REMOVED", pass: "REMOVED" },
-      // });
       const mailOptions = {
         from: "REMOVED",
         to: email,
@@ -123,10 +115,6 @@ const AuthController = {
       <p>The link will expire in 10 minutes.</p>
       <p>If you didn't request a password reset, please ignore this email.</p>`,
       };
-      console.log(
-        "Yhn tk hua hai snd nai hui!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-      );
-
       transporter.sendMail(mailOptions, (err, info) => {
         if (err) {
           return res.status(500).send({ message: err.message });
@@ -143,8 +131,6 @@ const AuthController = {
         req.params.token,
         process.env.JWT_SIGNATURE
       );
-
-      console.log(req.params.token);
 
       if (!decodedToken) {
         return res.status(401).send({ message: "Invalid token" });
@@ -178,14 +164,18 @@ const AuthController = {
 
   nearestMentor: async (req, res, next) => {
     try {
-      const { seekerLatitude, seekerLongitude } = req.body;
+      const latitude = Number(req.body.seekerLatitude);
+      const longitude = Number(req.body.seekerLongitude);
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+        return res.status(400).json({ message: "Invalid location" });
+      }
 
       const nearMentors = await UserModel.findAll({
         where: { role: "mentor" },
         attributes: ["id", "name", "address", "profilePicture", "role"],
         order: [
           sequelize.literal(
-            `ST_Distance(location, ST_MakePoint(${seekerLongitude}, ${seekerLatitude}))`
+            `ST_Distance(location, ST_MakePoint(${longitude}, ${latitude}))`
           ),
         ],
         limit: 10,
@@ -200,7 +190,6 @@ const AuthController = {
           nearMentors[i].profilePicture.replace(/\\/g, "/");
         profileUrls.push(fullUrl);
       }
-      console.log(profileUrls);
 
       res.status(200).json({ nearMentors, profileUrls });
     } catch (error) {

@@ -3,7 +3,7 @@ const SeekerRoleChecker = (req, res, next) => {
     if (req.user.role !== "seeker") {
       return res
         .status(401)
-        .json({ message: "Unautheroized you are not seeker!" });
+        .json({ message: "Unauthorized: you are not a seeker!" });
     }
     next();
   } catch (error) {

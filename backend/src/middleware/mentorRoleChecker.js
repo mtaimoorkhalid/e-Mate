@@ -3,7 +3,7 @@ const MentorRoleChecker = (req, res, next) => {
     if (req.user.role !== "mentor") {
       return res
         .status(401)
-        .json({ message: "Unautheroized you are not mentor!" });
+        .json({ message: "Unauthorized: you are not a mentor!" });
     }
     next();
   } catch (error) {

@@ -1,20 +1,12 @@
+import bcrypt from "bcrypt";
 import UserModel from "../../model/user/index.js";
 
 const UserController = {
-  create: async (req, res) => {
-    try {
-      const { name, email, password, role, phone, address } = req.body;
-      await UserModel.create({ name, email, password, role, phone, address });
-
-      console.log(name, email, password, role, phone, address);
-      return res.json({ message: "User Created" });
-    } catch (error) {
-      return res.status(400).json({ message: "Server Error", error });
-    }
-  },
   get: async (req, res) => {
     try {
-      const user = await UserModel.findAll();
+      const user = await UserModel.findAll({
+        attributes: { exclude: ["password"] },
+      });
       return res.json({ message: "Got All Users", user });
     } catch (error) {
       return res.status(400).json({ message: "Server Error", error });
@@ -29,14 +21,13 @@ const UserController = {
       }
       user.name = name;
       user.email = email;
-      user.password = password;
+      if (password) user.password = await bcrypt.hash(password, 10);
       user.role = role;
       user.phone = phone;
       user.address = address;
       await user.save();
       return res.json({
         message: `Updated the user details with id: ${req.user.id}`,
-        user,
       });
     } catch (error) {
       return res.status(400).json({ message: "Server Error", error });
@@ -59,11 +50,13 @@ const UserController = {
   getOne: async (req, res) => {
     try {
       const { user } = req.params;
-      const user1 = await UserModel.findOne({ where: { id: user } });
-      if (!user) {
+      const user1 = await UserModel.findOne({
+        where: { id: user },
+        attributes: { exclude: ["password"] },
+      });
+      if (!user1) {
         return res.status(404).json({ message: "User Not Found" });
       }
-      console.log(user1);
 
       const fullUrl =
         req.protocol +

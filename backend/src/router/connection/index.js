@@ -15,7 +15,7 @@ ConnectionRouter.put(
   ConnectionController.acceptRequest
 );
 ConnectionRouter.delete(
-  "/delete-connection/:mentorId",
+  "/delete-connection/:receiverId",
   AuthenticationMiddleware,
   ConnectionController.removeConnection
 );
