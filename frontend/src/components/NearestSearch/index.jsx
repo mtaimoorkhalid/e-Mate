@@ -1,8 +1,5 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
-import CardCarousel from '../CardCarousel'
 import Location from '../Location'
-const NearestSearch = (props) => {
+const NearestSearch = () => {
     return (
         <>
             <div className="text-center bg-slate-200 p-20">

@@ -1,10 +1,9 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 import CardCarousel from '../CardCarousel'
-const SearchSection = (props) => {
+const SearchSection = () => {
     return (
         <>
-        {/* ref={sectionRef} */}
             <div className="text-center bg-white p-20">
                 <h2 className='font-bold text-6xl'>Find the right expert</h2>
                 <p className='font-semibold text-xl mt-3'>Get Personalized advice from top experts to your specific questions</p>

@@ -5,14 +5,6 @@ const AdditionalInfoController = {
   addInfo: async (req, res) => {
     try {
       const data = req.body;
-      console.log(
-        "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-      );
-      console.log(req.user.role);
-      console.log(req.user.id);
-      console.log(
-        "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-      );
       if (req.user.role === "seeker") {
         const seekerForm = await SeekerModel.findOne({
           where: { UserId: req.user.id },
@@ -26,7 +18,7 @@ const AdditionalInfoController = {
           education: data.education,
           UserId: req.user.id,
         });
-        return res.json({ message: "Seeker Info Submitted Sucessfully!!" });
+        return res.json({ message: "Seeker Info Submitted Successfully" });
       } else if (req.user.role === "mentor") {
         const mentorForm = await MentorModel.findOne({
           where: { UserId: req.user.id },
@@ -40,7 +32,7 @@ const AdditionalInfoController = {
           UserId: req.user.id,
           expertise: data.expertise,
         });
-        return res.json({ message: "Mentor Info Submitted Sucessfully!!" });
+        return res.json({ message: "Mentor Info Submitted Successfully" });
       } else {
         return res.json({ message: "Role is undefined!!!" });
       }

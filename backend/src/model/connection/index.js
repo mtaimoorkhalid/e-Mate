@@ -10,22 +10,7 @@ const ConnectionModel = sequelize.define(
   { timestamps: false }
 );
 
-// ConnectionModel.belongsTo(UserModel, { as: "sender", foreignKey: "senderId" });
-// ConnectionModel.belongsTo(UserModel, {
-//   as: "receiver",
-//   foreignKey: "receiverId",
-// });
 
-// UserModel.belongsToMany(UserModel, {
-//   through: ConnectionModel,
-//   as: "connections",
-//   foreignKey: "senderId",
-// });
-// UserModel.belongsToMany(UserModel, {
-//   through: ConnectionModel,
-//   as: "receivedConnections",
-//   foreignKey: "receiverId",
-// });
 UserModel.belongsToMany(UserModel, {
   through: ConnectionModel,
   as: "senderConnections",

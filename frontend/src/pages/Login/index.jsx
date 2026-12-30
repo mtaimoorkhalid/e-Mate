@@ -2,7 +2,6 @@ import companyLogo from '../../assets/png/Black-logo-no-background.png';
 import { useNavigate } from "react-router-dom"
 import { useFormik } from 'formik';
 import * as yup from 'yup';
-import axios from 'axios';
 import { useDispatch, useSelector } from 'react-redux';
 import { loginUser } from '../../redux/authSlice/authSlice';
 const Login = () => {
@@ -79,9 +78,9 @@ const Login = () => {
                             </div>
                             <div className="flex items-center space-x-2">
                                 <span>Not a member? </span>
-                                <a href="#" className="underline font-medium text-[#070eff]"> onClick={() => {
+                                <a href="#" className="underline font-medium text-[#070eff]" onClick={() => {
                                     navigate('/signup');
-                                }}
+                                }}>
                                     Sign up now
                                 </a>
                             </div>
@@ -115,7 +114,7 @@ const Login = () => {
                                     />
                                     {errors.password && touched.password ? <p className='text-red-800'>{errors.password}</p> : null}
                                     <button type='submit' className="flex items-center justify-center flex-none px-3 py-2 md:px-4 md:py-3 border-2 rounded-lg font-medium border-black bg-black text-white">
-                                        {loading ? 'Loding...' : 'Confirm'}
+                                        {loading ? 'Loading...' : 'Confirm'}
                                     </button>
                                     {error && ( <div className='text-red-800' role='alert'>{error}</div>)}
                                 </form>

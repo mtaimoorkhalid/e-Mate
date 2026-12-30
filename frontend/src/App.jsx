@@ -1,8 +1,6 @@
 import { Routes, Route } from "react-router-dom"
 import { Home } from "./pages/Home/index"
 import { ErrorHandling } from "./pages/ErrorHandling/index"
-// import Header from "./components/Header"
-// import Footer from "./components/Footer"
 import Login from "./pages/Login"
 import SignUp from "./pages/SignUp"
 import HeaderFooterRoute from "./routes/HeaderFooterRoute"
@@ -12,7 +10,6 @@ function App() {
 
   return (
     <>
-      {/* <Header /> */}
       <Routes>
         <Route path="" element={
           <HeaderFooterRoute>
@@ -26,7 +23,6 @@ function App() {
         <Route path="/signup" element={<SignUp />}></Route>
         <Route path="*" element={<ErrorHandling />} />
       </Routes>
-      {/* <Footer /> */}
     </>
   )
 }

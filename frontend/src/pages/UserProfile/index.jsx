@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Map from "../../components/Map";
 import { useParams } from "react-router-dom";
 import { Vortex } from "react-loader-spinner";
 import axios from "axios";
 
-const UserProfile = (props) => {
+const UserProfile = () => {
   const [selectedLocation, setSelectedLocation] = useState({
     lat: 31.4834,
     lng: 74.3969,
@@ -13,22 +13,19 @@ const UserProfile = (props) => {
   const [profile, setProfile] = useState({});
   const { id } = useParams();
   const user = id;
-  let [isLoading, setIsLoading] = useState(true);
-  console.log(user);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     axios
       .get("http://localhost:3333/user/" + user)
       .then((response) => {
-        console.log(response.data.fullUrl);
-        console.log(response.data.user1.location.coordinates[1]);
         setSelectedLocation({
           lat: response.data.user1.location.coordinates[1],
           lng: response.data.user1.location.coordinates[0],
         });
         setProfile(response.data.user1);
         setImage(response.data.fullUrl);
-        setIsLoading((isLoading = false));
+        setIsLoading(false);
       })
       .catch((e) => console.log(e));
   }, [user]);
@@ -89,15 +86,9 @@ const UserProfile = (props) => {
                   </svg>
                 </span>
               </div>
-              <p className="text-gray-700">
-                Senior Software Engineer at Tailwind CSS
-              </p>
             </div>
             <div className="flex-1 flex flex-col items-center lg:items-end justify-end px-8 mt-2">
               <div className="flex items-center space-x-4 mt-2">
-                {/* onClick={axios.post(
-                    `http://localhost:3333/send-request${profile.id}`
-                  )} */}
                 <button className="flex items-center bg-blue-600 hover:bg-blue-700 text-gray-100 px-4 py-2 rounded text-sm space-x-2 transition duration-100">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -157,7 +148,6 @@ const UserProfile = (props) => {
             <div className="flex flex-col w-full 2xl:w-2/3">
               <div className="flex-1 bg-white rounded-lg shadow-xl p-8">
                 <h4 className="text-xl text-gray-900 font-bold">About</h4>
-                {console.log(profile)}
                 <p className="mt-2 text-gray-700">{profile.about}</p>
               </div>
             </div>

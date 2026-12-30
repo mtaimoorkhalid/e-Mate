@@ -1,15 +1,14 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import UserHeader from '../components/UserHeader'
-import { useSelector } from "react-redux"
 
 function getUser() {
     return localStorage.getItem('token')
 }
 
 const HeaderFooterRoute = (props) => {
-    const [user, setUser] = useState(getUser())
+    const [user] = useState(getUser())
 
     return (
         <>

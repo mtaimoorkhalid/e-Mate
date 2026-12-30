@@ -6,8 +6,6 @@ import { Op } from "sequelize";
 const MentorController = {
   showProfile: async (req, res) => {
     try {
-      console.log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-      console.log(req.user.id);
       const data = await UserModel.findOne({
         where: { id: req.user.id },
         attributes: [
@@ -24,14 +22,11 @@ const MentorController = {
             attributes: ["expertise"],
           },
         ],
-        // this raw line makes the whole nested object a single object
-        //raw: true,
       });
-      // console.log(data);
       if (!data) {
         return res.status(404).json({
           message:
-            "User Not Found or token has been expired!!!!!!!!!!!!!!!!!!!!!!!!!",
+            "User Not Found or token has been expired",
         });
       }
       return res.json({ data });
@@ -104,16 +99,14 @@ const MentorController = {
       const userInfo = await MentorModel.findOne({
         where: { UserId: req.user.id },
       });
-      console.log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-      console.log(userInfo);
       if (!user) {
         return res.status(404).json({
-          message: "User Issue!!!!!!!!!!!!!!!!!!!!!!!!!",
+          message: "User Issue",
         });
       }
       if (!userInfo) {
         return res.status(404).json({
-          message: "User Info issue!!!!!!!!!!!!!!!!!!!!!!!!!",
+          message: "User Info issue",
         });
       }
 

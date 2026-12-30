@@ -6,8 +6,6 @@ import { Op } from "sequelize";
 const SeekerController = {
   showProfile: async (req, res) => {
     try {
-      console.log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-      console.log(req.user.id);
       const data = await UserModel.findOne({
         where: { id: req.user.id },
         attributes: [
@@ -24,14 +22,11 @@ const SeekerController = {
             attributes: ["education"],
           },
         ],
-        // this raw line makes the whole nested object a single object
-        //raw: true,
       });
-      // console.log(data);
       if (!data) {
         return res.json({
           message:
-            "User Not Found or token has been expired!!!!!!!!!!!!!!!!!!!!!!!!!",
+            "User Not Found or token has been expired",
         });
       }
       return res.json({ data });
@@ -40,22 +35,6 @@ const SeekerController = {
       return res.status(400).json({ message: "Server Error", error });
     }
   },
-
-  // showConnection: async (req, res) => {
-  //   try {
-  //     const connections = await ConnectionModel.findAll({
-  //       where: { seekerId: req.user.id, status: "accepted" },
-  //       include: [
-  //         { model: UserModel, as: "seeker" },
-  //         { model: UserModel, as: "mentor" },
-  //       ],
-  //     });
-  //     return res.json({ message: "Got All Connections!!", connections });
-  //   } catch (error) {
-  //     console.log(error);
-  //     return res.status(400).json({ message: "Server Error", error });
-  //   }
-  // },
 
   showConnections: async (req, res) => {
     try {
@@ -129,16 +108,14 @@ const SeekerController = {
       const userInfo = await SeekerModel.findOne({
         where: { UserId: req.user.id },
       });
-      console.log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
-      console.log(userInfo);
       if (!user) {
         return res.status(404).json({
-          message: "User Issue!!!!!!!!!!!!!!!!!!!!!!!!!",
+          message: "User Issue",
         });
       }
       if (!userInfo) {
         return res.status(404).json({
-          message: "User Info issue!!!!!!!!!!!!!!!!!!!!!!!!!",
+          message: "User Info issue",
         });
       }
 
@@ -147,7 +124,7 @@ const SeekerController = {
       if (phone) user.phone = phone;
       if (profilePicture) user.profilePicture = profilePicture;
       if (about) user.about = about;
-      if (userInfo) userInfo.education = education;
+      if (education) userInfo.education = education;
       await user.save();
       await userInfo.save();
       res.json({

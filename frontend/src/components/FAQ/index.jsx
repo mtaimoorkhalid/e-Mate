@@ -7,7 +7,7 @@ const Faq = () => {
                         FAQ
                     </h2>
                     <p className="text-neutral-500 text-xl mt-3">
-                        Frequenty asked questions
+                        Frequently asked questions
                     </p>
                 </div>
                 <div className="grid divide-y divide-neutral-200 max-w-xl mx-auto mt-8">

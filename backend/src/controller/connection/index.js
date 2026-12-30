@@ -3,13 +3,6 @@ import UserModel from "../../model/user/index.js";
 
 const ConnectionController = {
   sendRequest: async (req, res) => {
-    console.log(
-      "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-    );
-    console.log(req.user.role);
-    console.log(
-      "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-    );
     try {
       // if (req.user.role !== "seeker") {
       //   return res
@@ -45,7 +38,7 @@ const ConnectionController = {
         receiverId,
         senderId: req.user.id,
       });
-      return res.json({ message: "Connection request successfully sent!!!" });
+      return res.json({ message: "Connection request sent" });
     } catch (error) {
       console.error("Error in sendRequest:", error);
       return res.status(500).json({ message: "Server Error" });
@@ -89,7 +82,7 @@ const ConnectionController = {
           .json({ message: "Connection request not found" });
       }
       await connection.destroy();
-      return res.json({ message: "Connection removed!!!" });
+      return res.json({ message: "Connection removed" });
     } catch (error) {
       console.error("Error in acceptRequest:", error);
       return res.status(500).json({ message: "Server Error" });
