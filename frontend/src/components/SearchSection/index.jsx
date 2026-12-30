@@ -1,6 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
-import CardCarousel from '../CardCarousel'
 const SearchSection = () => {
     return (
         <>
@@ -19,9 +18,6 @@ const SearchSection = () => {
                     <button className='absolute inset-y-1 right-2 hidden md:block ml-2 px-4 py-2 bg-indigo-400 text-white rounded-3xl cursor-pointer hover:bg-indigo-200 hover:text-black'>
                         <FontAwesomeIcon icon={faMagnifyingGlass} /> Search
                     </button>
-                </div>
-                <div className='mt-5'>
-                    <CardCarousel />
                 </div>
 
 

@@ -7,3 +7,7 @@
 dist/
 *.log
 .DS_Store
+
+# uploaded pictures
+backend/uploads/*
+!backend/uploads/.gitkeep
