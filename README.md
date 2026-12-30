@@ -33,3 +33,7 @@ npm install
 cp .env.example .env   # add the Google Maps key
 npm run dev            # http://localhost:5173
 ```
+
+## License
+
+All rights reserved. You can read the code, but if you want to use any of it, please ask me first and give me credit. See [LICENSE](LICENSE).
