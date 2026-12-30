@@ -106,7 +106,7 @@ const AuthController = {
         },
       });
       const mailOptions = {
-        from: "REMOVED",
+        from: process.env.MAIL_FROM,
         to: email,
         subject: "Reset Password",
         html: `<h1>Reset Your Password</h1>
